@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const services = [
   {
     title: "Landing Pages",
@@ -23,66 +25,53 @@ const services = [
 
 const projects = [
   {
-    title: "MedCare Clinic",
-    type: "Demo website για ιδιωτικό ιατρείο",
+    number: "01",
+    title: "Σελίδες νικητών",
+    type: "WORDPRESS / ELEMENTOR",
     description:
-      "Καθαρό, αξιόπιστο website για γιατρό ή μικρή κλινική, με παρουσίαση υπηρεσιών και φόρμα επικοινωνίας.",
+      "Στήνω και ενημερώνω σελίδες αποτελεσμάτων για διοργανώσεις βραβείων, με επαναχρησιμοποιήσιμα templates, φίλτρα ανά κατηγορία και συνεπή παρουσίαση των διακρίσεων.",
+    steps: ["Σελίδα αποτελεσμάτων", "Κατηγορίες", "Προβολή βραβεύσεων"],
+    href: "/work/winners-pages",
   },
   {
-    title: "Ammos Beach Bar",
-    type: "Demo website για χώρο εστίασης / events",
+    number: "02",
+    title: "Αυτοματισμοί Excel με Python",
+    type: "PYTHON / EXCEL",
     description:
-      "Μοντέρνο website για beach bar με sections για menu, events, reservations και social παρουσία.",
-  },
-  {
-    title: "LaunchPro",
-    type: "Demo landing page για υπηρεσία",
-    description:
-      "Conversion-focused landing page για παρουσίαση digital υπηρεσίας με δυνατό call-to-action.",
+      "Έφτιαξα εργαλεία που προετοιμάζουν τα Excel των νικητών: βάζουν τις εγγραφές σε σειρά ανά κατηγορία και διάκριση και κατεβάζουν τις εικόνες με αντίστοιχη αρίθμηση για μαζικό ανέβασμα.",
+    steps: ["Excel νικητών", "Ταξινόμηση", "Αριθμημένες εικόνες"],
+    href: "/work/python-excel",
   },
 ];
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-neutral-950 text-white">
-      <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-neutral-950/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <a href="#" className="text-lg font-bold tracking-tight">
-            DK Web Studio
-          </a>          
-            <a href="#services" className="hover:text-white">
-              Services
-            </a>
-            <a href="#work" className="hover:text-white">
-              Work
-            </a>
-            <a href="#process" className="hover:text-white">
-              Process
-            </a>
-         <div className="hidden items-center gap-8 text-sm text-neutral-300 md:flex">
-           <a href="#about" className="hover:text-white">
-              About
-            </a>
-            <a href="#contact" className="hover:text-white">
-              Contact
-            </a>
+      <a href="#main-content" className="sr-only z-[60] rounded bg-cyan-400 p-3 text-neutral-950 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+        Μετάβαση στο περιεχόμενο
+      </a>
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/95 backdrop-blur">
+        <nav aria-label="Κύρια πλοήγηση" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:px-6 sm:py-4">
+          <a href="#main-content" className="text-lg font-bold tracking-tight">DK Web Studio</a>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-300">
+            <a href="#work" className="py-2 hover:text-cyan-300">Έργα</a>
+            <a href="#services" className="py-2 hover:text-cyan-300">Υπηρεσίες</a>
+            <a href="#contact" className="py-2 hover:text-cyan-300">Επικοινωνία</a>
           </div>
         </nav>
       </header>
 
-      <section className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-32">
+      <section id="main-content" className="mx-auto flex max-w-6xl scroll-mt-24 flex-col justify-center px-6 py-20 sm:py-28">
         <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
           DK Web Studio
         </p>
 
         <h1 className="max-w-4xl text-5xl font-bold tracking-tight md:text-7xl">
-          Modern websites for professionals and small businesses.
+          Websites και εργαλεία που κάνουν τη δουλειά πιο εύκολη.
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-300">
-          Δημιουργώ γρήγορα, responsive και καθαρά websites που βοηθούν
-          επαγγελματίες και μικρές επιχειρήσεις να αποκτήσουν αξιόπιστη online
-          παρουσία.
+          Σχεδιάζω websites για επαγγελματίες και διοργανώσεις και γράφω μικρούς αυτοματισμούς για τις δουλειές που δεν αξίζει να γίνονται στο χέρι.
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -102,7 +91,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="border-t border-white/10 px-6 py-24">
+      <section id="work" className="scroll-mt-24 border-t border-white/10 px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">Portfolio</p>
+          <h2 className="mt-4 text-3xl font-bold md:text-5xl">Επιλεγμένα έργα</h2>
+          <div className="mt-9 grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <article key={project.title} className="flex flex-col rounded-3xl border border-white/10 bg-neutral-900 p-6 sm:p-8">
+                <div aria-hidden="true" className="mb-6 rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-950 to-neutral-950 p-5">
+                  <span className="font-mono text-lg text-cyan-300">{project.number} /</span>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                    {project.steps.map((step) => <span key={step} className="rounded-lg border border-white/15 bg-black/25 px-3 py-2 text-xs leading-5 text-neutral-200">{step}</span>)}
+                  </div>
+                </div>
+                <p className="text-xs tracking-widest text-cyan-300">{project.type}</p>
+                <h3 className="mt-3 text-2xl font-semibold">{project.title}</h3>
+                <p className="mt-4 grow leading-7 text-neutral-300">{project.description}</p>
+                <Link href={project.href} className="mt-5 w-fit rounded text-sm font-semibold text-cyan-300 hover:underline" aria-label={`Δες το έργο: ${project.title}`}>Δες το έργο <span aria-hidden="true">→</span></Link>
+              </article>
+            ))}
+          </div>
+          <article className="mt-6 grid items-center gap-5 rounded-3xl border border-cyan-400/30 bg-cyan-950/35 p-6 sm:p-8 md:grid-cols-[1fr_auto]">
+            <div>
+              <p className="text-xs tracking-widest text-cyan-300">ΔΙΑΔΡΑΣΤΙΚΟ DEMO</p>
+              <h3 className="mt-2 text-2xl font-semibold">Awards Winners Toolkit</h3>
+              <p className="mt-2 max-w-xl leading-7 text-neutral-300">Έλεγξε ένα δείγμα περιγραφών και δες τι αλλάζει πριν μπουν στο WordPress. Δεν ανεβαίνει κανένα αρχείο.</p>
+            </div>
+            <Link href="/demos/winners-toolkit" className="rounded-full bg-cyan-300 px-5 py-3 text-center text-sm font-semibold text-neutral-950 hover:bg-cyan-200">Δοκίμασε το demo <span aria-hidden="true">↗</span></Link>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" className="scroll-mt-24 border-t border-white/10 px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
             Services
@@ -123,37 +143,6 @@ export default function Home() {
                   {service.description}
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="work" className="border-t border-white/10 px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
-            Selected Work
-          </p>
-
-          <h2 className="mt-4 text-3xl font-bold md:text-5xl">
-            Demo projects για διαφορετικούς τύπους πελατών.
-          </h2>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="rounded-3xl border border-white/10 bg-neutral-900 p-6"
-              >
-                <div className="mb-6 h-48 rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-700" />
-
-                <p className="text-sm text-cyan-400">{project.type}</p>
-                <h3 className="mt-3 text-2xl font-semibold">
-                  {project.title}
-                </h3>
-                <p className="mt-4 leading-7 text-neutral-300">
-                  {project.description}
-                </p>
-              </article>
             ))}
           </div>
         </div>
@@ -217,7 +206,7 @@ export default function Home() {
   </div>
 </section>
 
-      <section id="contact" className="border-t border-white/10 px-6 py-24">
+      <section id="contact" className="scroll-mt-24 border-t border-white/10 px-6 py-24">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
             Contact
@@ -234,7 +223,7 @@ export default function Home() {
 
           <a
             href="mailto:dkarampas.work@gmail.com"
-            className="mt-10 inline-flex rounded-full bg-cyan-400 px-8 py-4 font-semibold text-neutral-950 transition hover:bg-cyan-300"
+            className="mt-10 inline-block max-w-full wrap-anywhere rounded-full bg-cyan-400 px-4 py-4 text-sm font-semibold sm:px-8 sm:text-base text-neutral-950 transition hover:bg-cyan-300"
           >
             dkarampas.work@gmail.com
           </a>

@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata = {
-  title: "DK Web Studio | Websites & Landing Pages",
-  description:
-    "Modern, responsive websites and landing pages for professionals, small businesses and events.",
+export const metadata: Metadata = {
+  title: { default: "DK Web Studio | Websites & Αυτοματισμοί", template: "%s | DK Web Studio" },
+  description: "Web design, WordPress και εργαλεία Python για επαγγελματίες, μικρές επιχειρήσεις και διοργανώσεις.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="el" className="h-full antialiased">
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
